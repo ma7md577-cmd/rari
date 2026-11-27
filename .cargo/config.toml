@@ -1,4 +1,33 @@
-[env]
+[env]const { EmbedBuilder, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
+
+// داخل حدث التفاعل أو الأمر الخاص بك
+const registrationEmbed = new EmbedBuilder()
+  .setColor('#1E3A8A')
+  .setTitle('جدول التسجيل والقبول | Los Santos Server')
+  .setDescription('يرجى الالتزام بالمواعيد المحددة لكل مرحلة ومراجعة حالة الطلب قبل الموعد بـ 15 دقيقة.')
+  .addFields(
+    { name: 'المرحلة الأولى: التقديم الإلكتروني', value: 'يومياً | من الساعة 4:00 م إلى 8:00 م', inline: false },
+    { name: 'المرحلة الثانية: الفرز والمراجعة', value: 'يومياً | من الساعة 8:30 م إلى 10:00 م', inline: false },
+    { name: 'المرحلة الثالثة: المقابلات الشخصية', value: 'يومي الخميس والجمعة | الساعة 9:00 م', inline: false },
+    { name: 'حالة التسجيل الحالية', value: '🟢 **مفتوح الآن**', inline: true },
+    { name: 'عدد المقاعد المتاحة', value: '25 مقعد', inline: true }
+  )
+  .setFooter({ text: 'إدارة القبول والتسجيل - Los Santos' })
+  .setTimestamp();
+
+const actionRow = new ActionRowBuilder().addComponents(
+  new ButtonBuilder()
+    .setCustomId('open_registration_form')
+    .setLabel('تقديم طلب تسجيل')
+    .setStyle(ButtonStyle.Success),
+  new ButtonBuilder()
+    .setCustomId('check_status')
+    .setLabel('الاستعلام عن الحالة')
+    .setStyle(ButtonStyle.Secondary)
+);
+
+await interaction.reply({ embeds: [registrationEmbed], components: [actionRow] });
+
 TESTING_CONTENT_ROOT = { value = "tests/data/content/files", relative = true }
 TESTING_CONTENT_TRANSLATED_ROOT = { value = "tests/data/translated_content/files", relative = true }
 TESTING_CACHE_CONTENT = "0"
