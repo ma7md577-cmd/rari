@@ -25,8 +25,128 @@ const actionRow = new ActionRowBuilder().addComponents(
     .setLabel('الاستعلام عن الحالة')
     .setStyle(ButtonStyle.Secondary)
 );
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>جدول تسجيل سيرفر Los Santos</title>
+<style>
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background-color: #0f172a;
+    color: #f8fafc;
+    padding: 20px;
+    margin: 0;
+  }
+  .container {
+    max-width: 800px;
+    margin: auto;
+    background: #1e293b;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+  }
+  .header {
+    background: #2563eb;
+    padding: 18px;
+    text-align: center;
+    font-size: 20px;
+    font-weight: bold;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: right;
+  }
+  th, td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #334155;
+  }
+  th {
+    background-color: #0f172a;
+    color: #93c5fd;
+    font-size: 14px;
+  }
+  .badge-open {
+    background: #16a34a;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+  .badge-wait {
+    background: #ca8a04;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+  .badge-closed {
+    background: #dc2626;
+    color: #fff;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 13px;
+  }
+</style>
+</head>
+<body>
 
-await interaction.reply({ embeds: [registrationEmbed], components: [actionRow] });
+<div class="container">
+  <div class="header">جدول مواعيد التسجيل والقبول - Los Santos</div>
+  <table>
+    <thead>
+      <tr>
+        <th>المرحلة / القسم</th>
+        <th>الأيام</th>
+        <th>الوقت</th>
+        <th>الحالة</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>التسجيل العام (المواطنين)</td>
+        <td>الأحد - الأربعاء</td>
+        <td>4:00 م - 9:00 م</td>
+        <td><span class="badge-open">مفتوح</span></td>
+      </tr>
+      <tr>
+        <td>تقديم القطاعات الأمنية والعسكرية</td>
+        <td>الخميس</td>
+        <td>7:00 م - 10:00 م</td>
+        <td><span class="badge-wait">قريباً</span></td>
+      </tr>
+      <tr>
+        <td>المقابلات الصوتية وتفعيل الهوية</td>
+        <td>الجمعة - السبت</td>
+        <td>8:00 م - 11:30 م</td>
+        <td><span class="badge-open">مفتوح</span></td>
+      </tr>
+      <tr>
+        <td>إعلان النتائج النهائية</td>
+        <td>السبت</td>
+        <td>12:00 ص</td>
+        <td><span class="badge-closed">مغلق</span></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>
+
+await interaction.reply({ embeds: [registrationEmbed], components: [actionRow] });## 📋 جدول مواعيد التسجيل | سيرفر Los Santos
+
+```text
++----------------------------------+-------------------+-------------------+------------+
+| المرحلة                          | الأيام            | التوقيت           | الحالة     |
++----------------------------------+-------------------+-------------------+------------+
+| فتح رابط التقديم الإلكتروني      | الأحد - الأربعاء  | 04:00 م - 09:00 م | مفتوح     |
+| فرز الطلبات ومراجعة البيانات     | الخميس            | 05:00 م - 08:00 م | قيد الفرز  |
+| المقابلات الشخصية والتفعيل       | الجمعة - السبت    | 08:00 م - 11:00 م | مجدول      |
++----------------------------------+-------------------+-------------------+------------+
+
 
 TESTING_CONTENT_ROOT = { value = "tests/data/content/files", relative = true }
 TESTING_CONTENT_TRANSLATED_ROOT = { value = "tests/data/translated_content/files", relative = true }
